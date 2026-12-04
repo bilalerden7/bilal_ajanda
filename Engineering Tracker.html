@@ -1,0 +1,334 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Engineering Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#111b2e;--panel2:#162238;--line:#263650;--text:#e8eef8;--muted:#91a1b9;--accent:#48a6e9;--green:#35c48a;--amber:#f0b44d;--red:#e16c75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#1b2a42;color:var(--text)}button:hover{border-color:var(--accent);background:#223653}
+.primary{background:#1676b9;border-color:#1676b9;color:white}.danger{color:#ff9ba2}.small{padding:5px 9px;font-size:12px}
+input,select,textarea{width:100%;background:#0c1628;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field{margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0e1829;border-right:1px solid var(--line);padding:22px 15px;flex-shrink:0}.brand{font-weight:800;letter-spacing:1.4px;font-size:17px}.brand span{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:2px;margin-top:4px}.side-label{color:#60738f;font-size:10px;letter-spacing:1.5px;margin:28px 10px 9px}.nav button{display:flex;width:100%;text-align:left;margin:4px 0;background:transparent;border-color:transparent;color:#aebbd0}.nav button.active{background:#1a2c46;border-color:#2a496d;color:white}.side-bottom{margin-top:30px;padding:12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+main{flex:1;min-width:0;padding:26px 30px;max-width:1600px;margin:0 auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:1.5px;font-weight:700}.top h1{margin:4px 0 0;font-size:25px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px}.metric{font-size:25px;font-weight:750;margin:5px 0}.muted{color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.section-head h2,.panel h2{font-size:16px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.progress{height:7px;background:#263650;border-radius:20px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;background:var(--green);width:0}
+.project-tile,.station-tile,.note-tile{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:9px}.project-tile{display:flex;align-items:center;justify-content:space-between;gap:12px}.project-tile h3,.station-tile h3{margin:0 0 4px;font-size:14px}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#243752;color:#b8cce4;font-size:11px}.pill.green{background:#153d35;color:#7be0b4}.pill.amber{background:#47351c;color:#ffd58a}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.station-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.station-tile{margin:0}.station-tile p{margin:4px 0;color:var(--muted);font-size:12px}.station-tile .progress{margin:9px 0 4px}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--muted);font-size:11px;font-weight:600}.checkrow{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid #22324a}.checkrow input{width:17px;height:17px;margin:2px 0;accent-color:var(--green)}.checkrow span{flex:1}.checkrow.done span{text-decoration:line-through;color:#74869e}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}.tabs button{font-size:12px}.tabs button.active{background:#1b5b87;border-color:#2a8acb}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+.modal{position:fixed;inset:0;background:#050a13cc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}.modal-box{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{margin:0;font-size:18px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.notice{background:#132a3e;border:1px solid #235174;color:#b9dff8;padding:12px;border-radius:9px;font-size:12px;margin-bottom:15px}
+footer{color:#60738f;font-size:11px;margin:28px 0 5px}
+@media(max-width:900px){.sidebar{width:205px}.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-block}.side-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px;margin-top:10px}.nav button{white-space:nowrap;width:auto;margin:0;padding:8px}.nav button.active{background:#1a2c46}main{padding:18px 13px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:21px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid,.grid3,.station-grid{grid-template-columns:1fr}.project-tile{align-items:flex-start;flex-direction:column}}
+@media print{body{background:white;color:#111}.sidebar,.top .actions,.no-print,button{display:none!important}main{padding:0;max-width:none}.page{display:none!important}.page.print-target{display:block!important}.panel,.card,.station-tile,.project-tile{background:white;color:#111;border:1px solid #bbb;break-inside:avoid}.muted,label,.section-head p{color:#444}.progress{border:1px solid #aaa}.checkrow{border-color:#ddd}.pill{border:1px solid #aaa;background:white;color:#111}.print-title{display:block!important}}
+.print-title{display:none}
+</style>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">ENGINEERING TRACKER<span>MACHINE DESIGN MANAGEMENT</span></div>
+  <div class="side-label">ÇALIŞMA ALANI</div>
+  <nav class="nav">
+    <button class="active" data-page="overview">▦ Genel Bakış</button>
+    <button data-page="projects">▣ Makine Projelerim</button>
+    <button data-page="machine">⚙ Makine Bilgileri</button>
+    <button data-page="stations">▤ Ana İstasyonlar</button>
+    <button data-page="robot">⌁ Robot Sistemi</button>
+    <button data-page="agenda">▧ Proje Ajandası</button>
+    <button data-page="calendar">▦ Takvim</button>
+    <button data-page="reports">▤ Raporlar</button>
+    <button data-page="notifications">🔔 Hatırlatmalar</button>
+  </nav>
+  <div class="side-bottom">Kişisel mühendislik çalışma alanı<br>Kayıtlar hesabına özel saklanır.</div>
+</aside>
+<main>
+  <div class="top">
+    <div><div class="eyebrow">ENGINEERING WORKSPACE / 01</div><h1 id="pageTitle">Proje kontrol merkezi</h1></div>
+    <div class="actions"><button onclick="newProject()">＋ Yeni Proje</button><button class="primary" onclick="quickReport()">Rapor indir</button></div>
+  </div>
+
+  <section class="page active" id="overview">
+    <div class="notice" id="syncStatus" role="status">Bulut bağlantısı kuruluyor…</div>
+    <div class="cards">
+      <div class="card"><div class="muted">Toplam proje</div><div class="metric" id="mProjects">0</div><div class="muted">Çalışma alanındaki projeler</div></div>
+      <div class="card"><div class="muted">Aktif istasyon</div><div class="metric" id="mStations">0</div><div class="muted">Seçili proje</div></div>
+      <div class="card"><div class="muted">Tamamlanan kontrol</div><div class="metric" id="mDone">0</div><div class="muted">Checklist maddesi</div></div>
+      <div class="card"><div class="muted">Genel ilerleme</div><div class="metric" id="mProgress">0%</div><div class="progress"><span id="mBar"></span></div></div>
+    </div>
+    <div class="section-head"><div><h2>Aktif proje</h2><p>Projeyi seçebilir, yeni proje ekleyebilir, bilgilerini düzenleyebilir veya silebilirsin.</p></div><div class="actions"><select id="activeProjectSelect" style="max-width:230px" onchange="selectProject(this.value)"></select><button class="small primary" onclick="newProject()">＋ Ekle</button><button class="small" onclick="editActiveProject()" id="editActiveProjectBtn">Düzenle</button><button class="small danger" onclick="deleteActiveProject()" id="deleteActiveProjectBtn">Projeyi sil</button></div></div>
+    <div class="split">
+      <div class="panel"><div id="overviewProject"></div><div class="section-head"><div><h2>İstasyon durumları</h2><p>Ana makine ve robot istasyonları</p></div><button class="small" onclick="go('stations')">Tümünü gör</button></div><div id="overviewStations"></div></div>
+      <div class="panel"><div class="section-head"><div><h2>Son ajanda kayıtları</h2><p>En son eklenen notlar</p></div><button class="small" onclick="go('agenda')">Ajandaya git</button></div><div id="overviewNotes"></div><div class="section-head"><div><h2>Yaklaşan tarihler</h2><p>Proje bitiş ve hedef tarihleri</p></div></div><div id="overviewDates"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="projects">
+    <div class="section-head"><div><h2>Makine projelerim</h2><p>Projelerini oluştur, seç, arşivle ve yedekle.</p></div><div class="actions"><button onclick="backup()">Yedek indir</button><button onclick="document.getElementById('restoreFile').click()">Yedek yükle</button><input id="restoreFile" type="file" accept=".json" hidden onchange="restoreBackup(event)"><button class="primary" onclick="newProject()">＋ Proje oluştur</button></div></div>
+    <div id="projectList"></div>
+  </section>
+
+  <section class="page" id="machine">
+    <div class="section-head"><div><h2>Makine proje bilgi kartı</h2><p>Seçili projeye ait teknik ve genel bilgiler</p></div><button class="primary" onclick="saveMachine()">Bilgileri kaydet</button></div>
+    <div class="panel">
+      <div class="grid3">
+        <div class="field"><label>Makine ismi</label><input id="f_name" placeholder="Örn. Termoform Makinesi"></div>
+        <div class="field"><label>Makine tipi</label><input id="f_type" placeholder="Örn. Otomatik / Yarı otomatik"></div>
+        <div class="field"><label>Makine modeli</label><input id="f_model" placeholder="Model / Seri"></div>
+        <div class="field"><label>Proje numarası</label><input id="f_no" placeholder="TF-001"></div>
+        <div class="field"><label>Müşteri / Firma</label><input id="f_customer"></div>
+        <div class="field"><label>Proje sorumlusu</label><input id="f_owner"></div>
+        <div class="field"><label>Paketlenecek ürün</label><input id="f_product" placeholder="Örn. Gıda kabı"></div>
+        <div class="field"><label>Folyo genişliği (mm)</label><input id="f_foil" type="number" min="0"></div>
+        <div class="field"><label>Hatve (mm)</label><input id="f_pitch" type="number" min="0"></div>
+        <div class="field"><label>Eksen bilgisi</label><input id="f_axis" placeholder="Örn. 2 eksen"></div>
+        <div class="field"><label>Proje başlangıç tarihi</label><input id="f_start" type="date"></div>
+        <div class="field"><label>Proje bitiş tarihi</label><input id="f_end" type="date"></div>
+        <div class="field"><label>Proje durumu</label><select id="f_status"><option>Planlama</option><option>Devam ediyor</option><option>Beklemede</option><option>Tamamlandı</option><option>Arşivlendi</option></select></div>
+        <div class="field"><label>Robot bulunuyor mu?</label><select id="f_robot" onchange="toggleRobotFields()"><option value="no">Hayır</option><option value="yes">Evet</option></select></div>
+      </div>
+      <div class="field"><label>Referans alınan makineler</label><textarea id="f_refs" placeholder="Makine / model, referans alınan tasarım ve ölçüler..."></textarea></div>
+      <div class="field"><label>Genel proje açıklaması</label><textarea id="f_desc" placeholder="Projenin amacı, kapsamı ve önemli teknik bilgiler..."></textarea></div>
+      <div id="robotMachineInfo" class="notice" style="display:none">Robot modülü bu proje için aktiftir. Robot bilgilerini Robot Sistemi menüsünden düzenleyebilirsin.</div>
+    </div>
+  </section>
+
+  <section class="page" id="stations">
+    <div class="section-head"><div><h2>Ana makine istasyonları</h2><p>İstasyon ekle, düzenle ve her istasyonun tasarım kontrolünü takip et.</p></div><button class="primary" onclick="stationModal('main')">＋ İstasyon ekle</button></div>
+    <div id="stationList" class="station-grid"></div>
+  </section>
+
+  <section class="page" id="robot">
+    <div class="section-head"><div><h2>Robot sistemi</h2><p>Robot ve robota ait istasyonları ana makineden bağımsız takip et.</p></div><button class="primary" onclick="stationModal('robot')">＋ Robot istasyonu</button></div>
+    <div id="robotDisabled" class="empty" style="display:none">Bu projede robot bulunmuyor. Makine Bilgileri bölümünden “Evet” seçerek robot modülünü etkinleştirebilirsin.</div>
+    <div id="robotContent">
+      <div class="panel" style="margin-bottom:14px"><div class="grid3">
+        <div class="field"><label>Robot marka / model</label><input id="r_brand" placeholder="Marka / model"></div>
+        <div class="field"><label>Robot tipi</label><input id="r_type" placeholder="Örn. 6 eksenli"></div>
+        <div class="field"><label>Eksen sayısı</label><input id="r_axis" type="number" min="0"></div>
+        <div class="field"><label>Taşıma kapasitesi (kg)</label><input id="r_payload" type="number" min="0"></div>
+        <div class="field"><label>Çalışma alanı</label><input id="r_reach" placeholder="mm"></div>
+        <div class="field"><label>Görev tanımı</label><input id="r_task" placeholder="Robotun görev tanımı"></div>
+      </div><button class="primary" onclick="saveRobot()">Robot bilgilerini kaydet</button></div>
+      <div id="robotStationList" class="station-grid"></div>
+    </div>
+  </section>
+
+  <section class="page" id="agenda">
+    <div class="section-head"><div><h2>Proje ajandası</h2><p>Her projenin notları birbirinden bağımsız saklanır.</p></div><button class="primary" onclick="noteModal()">＋ Yeni not</button></div>
+    <div class="panel" style="margin-bottom:14px">
+      <div class="grid">
+        <div><label>Ajandası görüntülenen proje</label><select id="agendaProjectSelect" onchange="selectProject(this.value)"></select></div>
+        <div><label>Aktif proje</label><div id="agendaProjectSummary" style="padding:10px 0;font-weight:650">—</div></div>
+      </div>
+      <div class="muted" style="font-size:12px">Yeni eklediğin not yalnızca yukarıda seçili olan projeye kaydedilir. Başka bir projeye geçtiğinde o projenin kendi ajanda kayıtları görüntülenir.</div>
+    </div>
+    <div id="agendaList"></div>
+  </section>
+
+  <section class="page" id="calendar">
+    <div class="section-head"><div><h2>Proje takvimi</h2><p>Proje başlangıç/bitiş tarihleri ve istasyon hedef tarihleri</p></div><button class="primary" onclick="stationModal('main')">＋ Hedef tarihli istasyon</button></div>
+    <div id="calendarList"></div>
+  </section>
+
+  <section class="page" id="notifications">
+    <div class="section-head"><div><h2>Hatırlatma merkezi</h2><p>Yaklaşan ve geciken işler burada listelenir. Bu web sürümü masaüstü bildirimi göndermez.</p></div></div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>Listede gösterilecekler</h2>
+      <div class="grid" style="margin-top:12px">
+        <label class="checkrow"><input id="notifyProjectDates" type="checkbox" onchange="saveNotifySettings()"><span>Proje başlangıç ve bitiş tarihleri</span></label>
+        <label class="checkrow"><input id="notifyStationDates" type="checkbox" onchange="saveNotifySettings()"><span>Ana makine ve robot istasyonu terminleri</span></label>
+        <label class="checkrow"><input id="notifyAgendaDates" type="checkbox" onchange="saveNotifySettings()"><span>Ajanda kayıtlarının tarihleri</span></label>
+        <label class="checkrow"><input id="notifyOverdue" type="checkbox" onchange="saveNotifySettings()"><span>Geciken ve tamamlanmamış istasyon işleri</span></label>
+      </div>
+<div hidden><select id="notifyLead"><option value="1">1</option></select><select id="notifyDaily"><option value="1">1</option></select></div>
+    </div>
+    <div class="panel"><div class="section-head"><div><h2>Yaklaşan ve geciken kayıtlar</h2><p>Tüm projelerdeki tarihli işler</p></div></div><div id="notificationList"></div></div>
+    </section>
+
+  <section class="page" id="reports">
+    <div class="section-head"><div><h2>Rapor merkezi</h2><p>Rapor, HTML dosyası olarak iner.</p></div></div>
+    <div class="grid">
+      <div class="panel"><h2>Genel proje raporu</h2><p class="muted">Makine bilgileri, tüm istasyonlar, robot, ajanda ve eksik işler.</p><button class="primary" onclick="printReport('all')">Proje raporu indir</button></div>
+      <div class="panel"><h2>İstasyon raporu</h2><p class="muted">Ana makine istasyonlarının checklist ve ilerleme durumları.</p><button onclick="printReport('main')">İstasyon raporu indir</button></div>
+      <div class="panel"><h2>Robot raporu</h2><p class="muted">Robot bilgileri ve robot istasyonlarının kontrol listeleri.</p><button onclick="printReport('robot')">Robot raporu indir</button></div>
+      <div class="panel"><h2>Ajanda raporu</h2><p class="muted">Seçili projeye ait tarihli notlar ve tasarım kararları.</p><button onclick="printReport('agenda')">Ajanda raporu indir</button></div>
+    </div>
+    <div class="notice" style="margin-top:14px">PDF için indirilen dosyayı tarayıcıda aç, Ctrl+P ile “PDF olarak kaydet” seç.</div>
+    <div id="reportPreview" class="panel" style="margin-top:14px"><h2>Rapor kapsamı</h2><p class="muted">Raporlar seçili projenin o anki kayıtlarından oluşturulur. Eksik işler de rapora dahil edilir.</p></div>
+  </section>
+  <footer>ENGINEERING TRACKER · Kişisel Makine Tasarım ve Proje Yönetimi · Bulut kayıtlı sürüm</footer>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle">Yeni kayıt</h2><button onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-foot"><button onclick="closeModal()">Vazgeç</button><button class="primary" id="modalSave">Kaydet</button></div></div></div>
+<div class="modal" id="askBox" style="z-index:20"><div class="modal-box" style="max-width:420px"><p id="askText"></p><div class="modal-foot"><button id="askNo">Vazgeç</button><button class="primary" id="askYes">Onayla</button></div></div></div>
+<div id="toast" class="notice" role="status" hidden style="position:fixed;right:16px;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;z-index:30"></div>
+<script>
+const KEY='engineering_tracker_v1';
+const defaultChecks=['Ön tasarım','3D parça modelleme','3D montaj','Parça teknik resimleri','Montaj teknik resmi','Patlatılmış montaj görünüşü','Ölçü ve tolerans kontrolü','Revizyon kontrolü','Tasarım onayı'];
+const starterStations=[
+['01','Bobin Açma ve Film Besleme','Mil, rulman ve film gergi sistemi'],
+['02','Isıtma İstasyonu','Isıtıcı yerleşimi, taşıyıcı yapı ve izolasyon'],
+['03','Şekillendirme İstasyonu','Kalıp, vakum, basınç ve mekanizma'],
+['04','Soğutma İstasyonu','Soğutma plakaları ve bağlantılar'],
+['05','Kesme İstasyonu','Kesme mekanizması ve bıçak tasarımı'],
+['06','İstifleme İstasyonu','Ürün toplama ve istifleme mekanizması'],
+['07','Şase ve Gövde','Ana konstrüksiyon ve muhafazalar'],
+['08','Genel Montaj','İstasyonların entegrasyonu ve montaj kontrolü']];
+let db=loadDB(), current=db.projects[0]?.id||null, activePage='overview', modalSaveFn=null;
+const NOTIFY_KEY='engineering_tracker_notify_v1';
+let notifySettings=loadNotifySettings(), notificationTimer=null;
+function uid(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function loadDB(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.projects))return x}catch(e){}return {projects:[]}}
+function loadNotifySettings(){try{return {...{project:true,station:true,agenda:true,overdue:true,lead:1,daily:1},...JSON.parse(localStorage.getItem(NOTIFY_KEY)||'{}')}}catch(e){return {project:true,station:true,agenda:true,overdue:true,lead:1,daily:1}}}
+function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Kayıt saklanamadı. Yedek indir.')}renderAll()}
+function project(){return db.projects.find(p=>p.id===current)}
+function makeStation(kind,name,num,desc){return {id:uid(),kind,name,num,desc,deadline:'',checks:defaultChecks.map((x,i)=>({id:uid(),label:x,done:false}))}}
+function newProject(){
+ const p={id:uid(),machine:{name:'Termoform Makinesi',type:'Otomatik',model:'',no:'TF-001',customer:'',owner:'',product:'',foil:'',pitch:'',axis:'',start:new Date().toISOString().slice(0,10),end:'',status:'Planlama',robot:'no',refs:'',desc:''},stations:starterStations.map(x=>makeStation('main',x[1],x[0],x[2])),robot:{brand:'',type:'',axis:'',payload:'',reach:'',task:''},robotStations:[],notes:[]};
+ db.projects.push(p);current=p.id;saveDB();go('machine');
+}
+function selectProject(id){if(db.projects.some(p=>p.id===id)){current=id;renderAll()}}
+function go(page){activePage=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=({overview:'Proje kontrol merkezi',projects:'Makine projelerim',machine:'Makine proje bilgi kartı',stations:'Ana makine istasyonları',robot:'Robot sistemi',agenda:'Proje ajandası',calendar:'Proje takvimi',reports:'Rapor merkezi',notifications:'Hatırlatma merkezi'})[page];renderAll()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function allStations(p){return [...p.stations,...(p.machine.robot==='yes'?p.robotStations:[])]}
+function stats(p){let a=allStations(p),checks=a.flatMap(s=>s.checks),done=checks.filter(c=>c.done).length;return {stations:a.length,done,total:checks.length,pct:checks.length?Math.round(done/checks.length*100):0}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function statusPill(p){return `<span class="pill ${p.machine.status==='Tamamlandı'?'green':p.machine.status==='Beklemede'?'amber':''}">${esc(p.machine.status||'Planlama')}</span>`}
+function renderAll(){renderOverview();renderProjects();renderMachine();renderStations();renderRobot();renderAgenda();renderCalendar();renderNotificationSettings();renderNotificationList();let sel=document.getElementById('activeProjectSelect');if(sel){sel.innerHTML=db.projects.map(p=>`<option value="${p.id}" ${p.id===current?'selected':''}>${esc(p.machine.name||'İsimsiz proje')} · ${esc(p.machine.no||'No yok')}</option>`).join('');sel.disabled=!db.projects.length;let eb=document.getElementById('editActiveProjectBtn'),dbtn=document.getElementById('deleteActiveProjectBtn');if(eb)eb.disabled=!db.projects.length;if(dbtn)dbtn.disabled=!db.projects.length}}
+function requireProject(){if(!project()){document.getElementById('overviewProject').innerHTML='<div class="empty">Henüz proje oluşturulmadı. Başlamak için “Yeni Proje” butonunu kullan.</div>';return false}return true}
+function renderOverview(){
+ document.getElementById('mProjects').textContent=db.projects.length;let p=project();if(!p){['mStations','mDone','mProgress'].forEach(x=>document.getElementById(x).textContent='0');document.getElementById('mBar').style.width='0%';document.getElementById('overviewProject').innerHTML='<div class="empty">Henüz proje yok. Yeni proje oluşturarak başlayabilirsin.</div>';document.getElementById('overviewStations').innerHTML='';document.getElementById('overviewNotes').innerHTML='';document.getElementById('overviewDates').innerHTML='';return}
+ let s=stats(p);document.getElementById('mStations').textContent=s.stations;document.getElementById('mDone').textContent=s.done;document.getElementById('mProgress').textContent=s.pct+'%';document.getElementById('mBar').style.width=s.pct+'%';
+ document.getElementById('overviewProject').innerHTML=`<h2>${esc(p.machine.name||'İsimsiz makine')}</h2><p class="muted">${esc(p.machine.no||'Proje no belirtilmedi')} · ${esc(p.machine.type||'Tip belirtilmedi')} ${statusPill(p)}</p><div class="progress"><span style="width:${s.pct}%"></span></div><div class="muted">${s.done}/${s.total} kontrol tamamlandı · ${s.pct}%</div><div class="grid" style="margin-top:14px"><div><label>Paketlenecek ürün</label>${esc(p.machine.product||'—')}</div><div><label>Robot</label>${p.machine.robot==='yes'?'Var':'Yok'}</div><div><label>Başlangıç</label>${esc(p.machine.start||'—')}</div><div><label>Bitiş</label>${esc(p.machine.end||'—')}</div></div>`;
+ let stations=p.stations.slice(0,8);document.getElementById('overviewStations').innerHTML=stations.length?stations.map(st=>{let n=st.checks.filter(c=>c.done).length;return `<div class="station-tile" style="margin-bottom:8px"><h3>${esc(st.num)} · ${esc(st.name)}</h3><p>${n}/${st.checks.length} kontrol tamamlandı</p><div class="progress"><span style="width:${st.checks.length?100*n/st.checks.length:0}%"></span></div></div>`}).join(''):'<div class="empty">Henüz istasyon eklenmedi.</div>';
+ document.getElementById('overviewNotes').innerHTML=p.notes.length?p.notes.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(n=>`<div class="note-tile"><b>${esc(n.title)}</b><div class="muted">${esc(n.date)} · ${esc(n.type)}</div><div>${esc(n.body).slice(0,110)}</div></div>`).join(''):'<div class="muted">Henüz ajanda notu yok.</div>';
+ let dates=[];if(p.machine.end)dates.push({date:p.machine.end,label:'Proje bitiş tarihi'});allStations(p).filter(x=>x.deadline).forEach(x=>dates.push({date:x.deadline,label:x.name}));dates.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('overviewDates').innerHTML=dates.length?dates.slice(0,4).map(d=>`<div class="checkrow"><span><b>${esc(d.date)}</b><br><small class="muted">${esc(d.label)}</small></span></div>`).join(''):'<div class="muted">Tanımlanmış hedef tarih yok.</div>';
+}
+function renderProjects(){let el=document.getElementById('projectList');if(!db.projects.length){el.innerHTML='<div class="empty">Henüz proje bulunmuyor. “Proje oluştur” ile başlayabilirsin.</div>';return}el.innerHTML=db.projects.map(p=>{let s=stats(p);return `<div class="project-tile"><div style="flex:1"><h3>${esc(p.machine.name||'İsimsiz proje')} ${p.id===current?'<span class="pill green">Seçili</span>':''}</h3><div class="muted">${esc(p.machine.no||'Proje no yok')} · ${esc(p.machine.type||'Makine tipi yok')} · ${s.pct}% tamamlandı</div><div class="progress" style="max-width:360px"><span style="width:${s.pct}%"></span></div></div><div class="actions"><button class="small" onclick="selectProject('${p.id}')">Projeyi aç</button><button class="small" onclick="editProject('${p.id}')">Bilgileri düzenle</button><button class="small danger" onclick="deleteProject('${p.id}')">Sil</button></div></div>`}).join('')}
+function editProjectName(id){let p=db.projects.find(x=>x.id===id);let v=prompt('Proje / makine adı',p.machine.name);if(v!==null){p.machine.name=v;saveDB()}}
+function editProject(id){selectProject(id);go('machine')}
+function editActiveProject(){if(!project())return toast('Önce bir proje oluştur.');go('machine')}
+function deleteActiveProject(){if(!project())return toast('Silinecek aktif proje yok.');deleteProject(current)}
+async function deleteProject(id){let p=db.projects.find(x=>x.id===id);if(!await ask(`“${p.machine.name}” projesi ve tüm kayıtları silinsin mi?`))return;db.projects=db.projects.filter(x=>x.id!==id);if(current===id)current=db.projects[0]?.id||null;saveDB()}
+function renderMachine(){let p=project();let ids=['name','type','model','no','customer','owner','product','foil','pitch','axis','start','end','status','robot','refs','desc'];ids.forEach(k=>{let el=document.getElementById('f_'+k);if(el)el.value=p?(p.machine[k]??''):'';if(el)el.disabled=!p});document.getElementById('robotMachineInfo').style.display=p?.machine.robot==='yes'?'block':'none'}
+function saveMachine(){let p=project();if(!p)return toast('Önce proje oluştur.');['name','type','model','no','customer','owner','product','foil','pitch','axis','start','end','status','robot','refs','desc'].forEach(k=>p.machine[k]=document.getElementById('f_'+k).value);saveDB();checkNotifications(false);toast('Makine bilgileri kaydedildi.')}
+function toggleRobotFields(){document.getElementById('robotMachineInfo').style.display=document.getElementById('f_robot').value==='yes'?'block':'none'}
+function stationCard(st){let done=st.checks.filter(c=>c.done).length,pct=st.checks.length?Math.round(done/st.checks.length*100):0;return `<div class="station-tile"><div style="display:flex;justify-content:space-between;gap:8px"><div><h3>${esc(st.num)} · ${esc(st.name)}</h3><p>${esc(st.desc||'Açıklama eklenmedi')}</p></div><span class="pill">${pct}%</span></div><div class="progress"><span style="width:${pct}%"></span></div><p>${done}/${st.checks.length} kontrol · Hedef: ${esc(st.deadline||'Belirlenmedi')}</p><div class="actions" style="margin-top:10px"><button class="small primary" onclick="openStation('${st.id}')">Checklist'i aç</button><button class="small" onclick="stationModal('${st.kind}','${st.id}')">Düzenle</button><button class="small danger" onclick="deleteStation('${st.id}','${st.kind}')">Sil</button></div></div>`}
+function renderStations(){let p=project();document.getElementById('stationList').innerHTML=p?(p.stations.length?p.stations.map(stationCard).join(''):'<div class="empty">Ana makine istasyonu eklenmedi.</div>'):'<div class="empty">Önce proje oluştur.</div>'}
+function renderRobot(){let p=project(),enabled=p?.machine.robot==='yes';document.getElementById('robotDisabled').style.display=enabled?'none':'block';document.getElementById('robotContent').style.display=enabled?'block':'none';if(!enabled)return;['brand','type','axis','payload','reach','task'].forEach(k=>document.getElementById('r_'+k).value=p.robot[k]||'');document.getElementById('robotStationList').innerHTML=p.robotStations.length?p.robotStations.map(stationCard).join(''):'<div class="empty">Henüz robot istasyonu eklenmedi.</div>'}
+function saveRobot(){let p=project();if(!p)return;['brand','type','axis','payload','reach','task'].forEach(k=>p.robot[k]=document.getElementById('r_'+k).value);saveDB();toast('Robot bilgileri kaydedildi.')}
+function stationModal(kind,id){let p=project();if(!p)return toast('Önce proje oluştur.');let list=kind==='robot'?p.robotStations:p.stations,st=id?list.find(x=>x.id===id):null;document.getElementById('modalTitle').textContent=st?'İstasyonu düzenle':(kind==='robot'?'Robot istasyonu ekle':'Ana makine istasyonu ekle');document.getElementById('modalBody').innerHTML=`<div class="grid"><div class="field"><label>İstasyon numarası</label><input id="s_num" value="${esc(st?.num||'')}" placeholder="Örn. 09 / R01"></div><div class="field"><label>İstasyon adı</label><input id="s_name" value="${esc(st?.name||'')}" placeholder="İstasyon adı"></div></div><div class="field"><label>Açıklama</label><textarea id="s_desc">${esc(st?.desc||'')}</textarea></div><div class="field"><label>Hedef bitiş tarihi</label><input type="date" id="s_deadline" value="${esc(st?.deadline||'')}"></div><div class="field"><label>Checklist şablonu (her satıra bir kontrol maddesi)</label><textarea id="s_checks" style="min-height:150px">${(st?st.checks.map(c=>c.label):defaultChecks).map(esc).join('\n')}</textarea></div><div class="muted">Var olan istasyonda checklist adlarını değiştirirken tamamlanma durumları mümkün olduğunca korunur.</div>`;modalSaveFn=()=>{let name=document.getElementById('s_name').value.trim();if(!name)return toast('İstasyon adı gerekli.');let labels=document.getElementById('s_checks').value.split('\n').map(x=>x.trim()).filter(Boolean);if(st){st.num=document.getElementById('s_num').value;st.name=name;st.desc=document.getElementById('s_desc').value;st.deadline=document.getElementById('s_deadline').value;let old=st.checks;st.checks=labels.map(label=>old.find(c=>c.label===label)||{id:uid(),label,done:false})}else{let ns=makeStation(kind,name,document.getElementById('s_num').value,document.getElementById('s_desc').value);ns.deadline=document.getElementById('s_deadline').value;ns.checks=labels.map(label=>({id:uid(),label,done:false}));list.push(ns)}closeModal();saveDB()};showModal()}
+async function deleteStation(id,kind){if(!await ask('Bu istasyon silinsin mi?'))return;let p=project(),a=kind==='robot'?p.robotStations:p.stations;if(kind==='robot')p.robotStations=a.filter(x=>x.id!==id);else p.stations=a.filter(x=>x.id!==id);saveDB()}
+function openStation(id){let p=project(),st=allStations(p).find(x=>x.id===id);if(!st)return;document.getElementById('modalTitle').textContent=st.num+' · '+st.name+' / Tasarım checklist';document.getElementById('modalBody').innerHTML=`<div class="notice">${esc(st.desc||'İstasyon açıklaması yok')} · Hedef tarih: ${esc(st.deadline||'Belirlenmedi')}</div><div id="checksList">${st.checks.map(c=>`<label class="checkrow ${c.done?'done':''}"><input type="checkbox" ${c.done?'checked':''} onchange="toggleCheck('${st.id}','${c.id}',this.checked)"><span>${esc(c.label)}</span></label>`).join('')}</div><div class="field" style="margin-top:14px"><label>Yeni kontrol maddesi</label><div class="actions"><input id="newCheck" placeholder="Örn. Kablo kanalı yerleşim kontrolü"><button onclick="addCheck('${st.id}')">Ekle</button></div></div>`;modalSaveFn=()=>{closeModal();saveDB()};showModal()}
+function toggleCheck(sid,cid,val){let st=allStations(project()).find(x=>x.id===sid),c=st.checks.find(x=>x.id===cid);c.done=val;document.querySelectorAll('#checksList .checkrow').forEach((el,i)=>{el.classList.toggle('done',st.checks[i].done)});renderOverview()}
+function addCheck(sid){let st=allStations(project()).find(x=>x.id===sid),v=document.getElementById('newCheck').value.trim();if(!v)return;st.checks.push({id:uid(),label:v,done:false});openStation(sid);renderOverview()}
+function noteModal(){if(!project())return toast('Önce proje oluştur.');document.getElementById('modalTitle').textContent='Yeni ajanda notu';document.getElementById('modalBody').innerHTML=`<div class="grid"><div class="field"><label>Tarih</label><input id="n_date" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Not türü</label><select id="n_type"><option>Tasarım notu</option><option>Alınan karar</option><option>Teknik problem</option><option>Toplantı notu</option><option>Yapılacak iş</option></select></div></div><div class="field"><label>İlgili istasyon</label><select id="n_station"><option value="">Genel proje</option>${allStations(project()).map(s=>`<option>${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Başlık</label><input id="n_title" placeholder="Not başlığı"></div><div class="field"><label>Açıklama</label><textarea id="n_body" placeholder="Çalışmanı, tasarım kararını veya problemi yaz..."></textarea></div>`;modalSaveFn=()=>{let p=project(),title=document.getElementById('n_title').value.trim();if(!title)return toast('Not başlığı gerekli.');p.notes.push({id:uid(),date:document.getElementById('n_date').value,type:document.getElementById('n_type').value,station:document.getElementById('n_station').value,title,body:document.getElementById('n_body').value});closeModal();saveDB()};showModal()}
+function renderAgenda(){
+ let p=project(),el=document.getElementById('agendaList'),sel=document.getElementById('agendaProjectSelect'),summary=document.getElementById('agendaProjectSummary');
+ if(sel){sel.innerHTML=db.projects.map(x=>`<option value="${x.id}" ${x.id===current?'selected':''}>${esc(x.machine.name||'İsimsiz proje')} · ${esc(x.machine.no||'No yok')}</option>`).join('');sel.disabled=!db.projects.length}
+ if(!p){if(summary)summary.textContent='Henüz proje seçilmedi';el.innerHTML='<div class="empty">Önce bir makine projesi oluştur. Her projenin ajandası ayrı tutulur.</div>';return}
+ if(summary)summary.textContent=(p.machine.name||'İsimsiz proje')+' · '+(p.machine.no||'Proje no yok');
+ let notes=p.notes.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ el.innerHTML=notes.length?notes.map(n=>`<div class="note-tile"><div style="display:flex;justify-content:space-between;gap:10px"><div><span class="pill">${esc(n.type)}</span> <span class="muted">${esc(n.date)} · ${esc(n.station||'Genel proje')}</span><h3>${esc(n.title)}</h3></div><button class="small danger" onclick="deleteNote('${n.id}')">Sil</button></div><div style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join(''):'<div class="empty">Bu projeye henüz ajanda notu eklenmedi. İlk tasarım notunu oluşturabilirsin.</div>';
+}
+function deleteNote(id){let p=project();p.notes=p.notes.filter(n=>n.id!==id);saveDB()}
+function renderCalendar(){let p=project(),el=document.getElementById('calendarList');if(!p){el.innerHTML='<div class="empty">Önce proje oluştur.</div>';return}let a=[];if(p.machine.start)a.push({date:p.machine.start,title:'Proje başlangıcı'});if(p.machine.end)a.push({date:p.machine.end,title:'Proje bitişi'});allStations(p).filter(s=>s.deadline).forEach(s=>a.push({date:s.deadline,title:s.name+' hedef bitiş'}));p.notes.forEach(n=>a.push({date:n.date,title:'Ajanda: '+n.title}));a.sort((x,y)=>x.date.localeCompare(y.date));el.innerHTML=a.length?`<div class="panel"><table class="table"><thead><tr><th>Tarih</th><th>Kayıt</th><th>Durum</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.title)}</td><td>${x.date<new Date().toISOString().slice(0,10)?'<span class="pill amber">Geçmiş</span>':'<span class="pill green">Planlandı</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Henüz takvim kaydı yok. Proje ve istasyon tarihlerini eklediğinde burada görünecek.</div>'}
+function renderNotificationSettings(){
+ const map={notifyProjectDates:'project',notifyStationDates:'station',notifyAgendaDates:'agenda',notifyOverdue:'overdue'};
+ Object.entries(map).forEach(([id,key])=>{let el=document.getElementById(id);if(el)el.checked=!!notifySettings[key]});
+ let lead=document.getElementById('notifyLead'),daily=document.getElementById('notifyDaily');if(lead)lead.value=String(notifySettings.lead);if(daily)daily.value=String(notifySettings.daily);
+ refreshNotificationStatus();
+}
+function refreshNotificationStatus(){}
+function saveNotifySettings(){
+ notifySettings={project:document.getElementById('notifyProjectDates').checked,station:document.getElementById('notifyStationDates').checked,agenda:document.getElementById('notifyAgendaDates').checked,overdue:document.getElementById('notifyOverdue').checked,lead:Number(document.getElementById('notifyLead').value),daily:Number(document.getElementById('notifyDaily').value)};
+ try{localStorage.setItem(NOTIFY_KEY,JSON.stringify(notifySettings))}catch(e){}renderNotificationList();checkNotifications(false);
+}
+function collectReminderEvents(){
+ let out=[],today=new Date();today.setHours(0,0,0,0);let todayKey=localDateKey(today);
+ db.projects.forEach(p=>{
+  const pname=p.machine.name||'İsimsiz proje',pno=p.machine.no||'';
+  if(notifySettings.project){if(p.machine.start)out.push({id:p.id+'-start',date:p.machine.start,title:pname+' · Proje başlangıcı',detail:pno,group:'project'});if(p.machine.end)out.push({id:p.id+'-end',date:p.machine.end,title:pname+' · Proje bitişi',detail:pno,group:'project'})}
+  if(notifySettings.station)allStations(p).forEach(st=>{if(st.deadline){let open=st.checks.filter(c=>!c.done).length;out.push({id:p.id+'-'+st.id,date:st.deadline,title:pname+' · '+st.name,detail:(st.kind==='robot'?'Robot istasyonu':'Ana makine istasyonu')+' · '+open+' eksik kontrol',group:'station',open})}});
+  if(notifySettings.agenda)p.notes.forEach(n=>{if(n.date)out.push({id:p.id+'-'+n.id,date:n.date,title:pname+' · '+n.title,detail:'Ajanda · '+(n.type||'Not'),group:'agenda'})});
+ });
+ if(notifySettings.overdue){db.projects.forEach(p=>allStations(p).forEach(st=>{let open=st.checks.filter(c=>!c.done).length;if(st.deadline&&st.deadline<todayKey&&open>0)out.push({id:p.id+'-'+st.id+'-overdue',date:st.deadline,title:(p.machine.name||'Proje')+' · Geciken: '+st.name,detail:open+' tamamlanmamış kontrol',group:'overdue',open})}))}
+ return out.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function localDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderNotificationList(){let el=document.getElementById('notificationList');if(!el)return;let events=collectReminderEvents(),today=localDateKey(new Date());if(!events.length){el.innerHTML='<div class="empty">Bildirim oluşturulabilecek tarihli kayıt bulunmuyor. Proje bitiş tarihi, istasyon hedef tarihi veya ajanda tarihi ekleyebilirsin.</div>';return}el.innerHTML=events.map(e=>{let state=e.date<today?'Gecikti':e.date===today?'Bugün': 'Planlandı';return `<div class="checkrow"><span><b>${esc(e.date)} · ${esc(e.title)}</b><br><small class="muted">${esc(e.detail||'')} · ${state}</small></span><span class="pill ${state==='Gecikti'?'amber':state==='Bugün'?'green':''}">${state}</span></div>`}).join('')}
+function checkNotifications(){renderNotificationList()}
+function showModal(){document.getElementById('modal').classList.add('show');document.getElementById('modalSave').onclick=()=>modalSaveFn&&modalSaveFn()}
+function closeModal(){document.getElementById('modal').classList.remove('show');modalSaveFn=null}
+async function saveFile(filename,data){const d=window.claude?await window.claude.use('downloads'):null;if(!d)return toast('Bu görünümde dosya indirilemiyor.');try{await d.save({filename,data})}catch(e){toast('Dosya indirilmedi.')}}
+function backup(){saveFile('engineering-tracker-yedek-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2))}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.projects))throw Error();if(!await ask('Mevcut projeler, yedek dosyasındaki projelerle değiştirilsin mi?'))return;db=x;current=db.projects[0]?.id||null;saveDB();toast('Yedek yüklendi.')}catch(err){toast('Bu dosya geçerli bir Engineering Tracker yedeği değil.')}e.target.value=''};r.readAsText(f)}
+function reportHTML(kind){let p=project();if(!p)return '<h2>Proje bulunamadı</h2>';let s=stats(p),machine=p.machine;let html=`<div class="print-title"><h1>ENGINEERING TRACKER</h1><h2>MAKİNE TASARIM PROJE RAPORU</h2><p>Rapor tarihi: ${new Date().toLocaleDateString('tr-TR')} · ${esc(machine.no)}</p></div>`;
+if(kind==='all'||kind==='main')html+=`<h2>1. Makine bilgileri</h2><table class="table">${[['Makine ismi',machine.name],['Makine tipi',machine.type],['Model',machine.model],['Proje numarası',machine.no],['Paketlenecek ürün',machine.product],['Folyo genişliği (mm)',machine.foil],['Hatve (mm)',machine.pitch],['Eksen',machine.axis],['Referans makineler',machine.refs],['Başlangıç',machine.start],['Bitiş',machine.end],['Durum',machine.status]].map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1]||'—')}</td></tr>`).join('')}</table><h2>2. Ana makine istasyonları</h2>${stationReport(p.stations)}`;
+if(kind==='all'||kind==='robot'){if(machine.robot==='yes')html+=`<h2>3. Robot sistemi</h2><p>Marka/model: ${esc(p.robot.brand)} · Tip: ${esc(p.robot.type)} · Eksen: ${esc(p.robot.axis)} · Kapasite: ${esc(p.robot.payload)} kg · Çalışma alanı: ${esc(p.robot.reach)} · Görev: ${esc(p.robot.task)}</p>${stationReport(p.robotStations)}`;else if(kind==='robot')html+='<p>Bu projede robot bulunmuyor.</p>'}
+if(kind==='all'||kind==='agenda')html+=`<h2>4. Proje ajandası</h2>${p.notes.length?p.notes.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(n=>`<div><b>${esc(n.date)} · ${esc(n.title)}</b> (${esc(n.type)} / ${esc(n.station||'Genel')})<p>${esc(n.body)}</p></div>`).join(''):'<p>Ajanda kaydı bulunmuyor.</p>'}`;
+if(kind==='all')html+=`<h2>5. Genel değerlendirme</h2><p>Genel ilerleme: ${s.pct}% (${s.done}/${s.total} kontrol tamamlandı)</p><p>Toplam istasyon: ${s.stations}</p><h3>Eksik işler</h3>${missingHTML(p)}`;
+return html}
+function stationReport(arr){if(!arr.length)return '<p>İstasyon bulunmuyor.</p>';return arr.map(st=>`<h3>${esc(st.num)} · ${esc(st.name)}</h3><p>${esc(st.desc)} · İlerleme: ${st.checks.filter(c=>c.done).length}/${st.checks.length} · Hedef: ${esc(st.deadline||'—')}</p><ul>${st.checks.map(c=>`<li>${c.done?'☑':'☐'} ${esc(c.label)}</li>`).join('')}</ul>`).join('')}
+function missingHTML(p){let a=allStations(p).flatMap(st=>st.checks.filter(c=>!c.done).map(c=>`<li>${esc(st.name)}: ${esc(c.label)}</li>`));return a.length?'<ul>'+a.join('')+'</ul>':'<p>Tüm checklist maddeleri tamamlandı.</p>'}
+function printReport(kind){if(!project())return toast('Önce proje oluştur.');const inner=reportHTML(kind);document.getElementById('reportPreview').innerHTML=inner;const doc='<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Proje Raporu</title><style>body{font:13px/1.5 Arial,sans-serif;margin:24px;color:#111}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ccc;padding:6px;text-align:left}ul{list-style:none;padding-left:0}p{white-space:pre-wrap}</style></head><body>'+inner+'</body></html>';saveFile('proje-raporu-'+kind+'-'+new Date().toISOString().slice(0,10)+'.html',doc)}
+function quickReport(){go('reports');printReport('all')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,3500)}
+function ask(m){return new Promise(res=>{const d=document.getElementById('askBox');document.getElementById('askText').textContent=m;d.classList.add('show');const end=v=>{d.classList.remove('show');res(v)};document.getElementById('askYes').onclick=()=>end(true);document.getElementById('askNo').onclick=()=>end(false)})}
+if(!db.projects.length){/* İlk açılışta kullanıcı kendi projesini oluşturur. */}
+renderAll();
+renderNotificationSettings();
+checkNotifications(false);
+if(notificationTimer)clearInterval(notificationTimer);
+notificationTimer=setInterval(()=>checkNotifications(false),60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNotifications(false)});
+window.addEventListener('focus',()=>checkNotifications(false));
+</script>
+<script>
+(()=>{
+const stable=v=>v===undefined?'':JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(i=>[i,x[i]])):x);
+let col=null,base={},baseKey='',remote=null,dirty=false,writing=false,timer=null,ready=false;
+const status=m=>document.getElementById('syncStatus').textContent=m;
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));if(baseKey)localStorage.setItem(baseKey,JSON.stringify(base))}catch(e){}};
+const byId=()=>Object.fromEntries(db.projects.map(p=>[p.id,p]));
+const changed=()=>[...new Set([...Object.keys(base),...db.projects.map(p=>p.id)])].filter(id=>stable(byId()[id])!==stable(base[id]));
+function schedule(){store();if(!ready)return;if(changed().length)status('Kaydediliyor…');clearTimeout(timer);timer=setTimeout(push,600)}
+async function push(){
+ if(writing)return;writing=true;
+ try{let ids;while((ids=changed()).length){const id=ids[0],p=byId()[id],copy=p&&JSON.parse(JSON.stringify(p));if(copy){await col.doc(id).set(copy);base[id]=copy}else{await col.doc(id).delete();delete base[id]}store()}status('✓ Tüm kayıtlar bulutta. Aynı hesapla telefon ve bilgisayardan erişebilirsin.')}
+ catch(e){status('Buluta kaydedilemedi ('+(e.code||'hata')+'). Değişiklik bu cihazda duruyor, tekrar denenecek. Yedek indirmen önerilir.');clearTimeout(timer);timer=setTimeout(push,15000)}
+ writing=false;
+}
+const busy=()=>writing||dirty||document.querySelector('.modal.show');
+function apply(){
+ if(!remote||busy())return;const r=remote;remote=null;const l=byId(),out={};
+ for(const id of new Set([...Object.keys(l),...Object.keys(r),...Object.keys(base)])){const v=stable(l[id])!==stable(base[id])?l[id]:(stable(l[id])===stable(r[id])?l[id]:r[id]);if(v)out[id]=v}
+ const before=stable(db.projects);
+ db.projects=Object.values(out).sort((a,b)=>a.id.localeCompare(b.id));base=r;
+ if(!out[current])current=db.projects[0]?.id||null;
+ ready=true;if(stable(db.projects)!==before)renderAll();
+ status('✓ Tüm kayıtlar bulutta. Aynı hesapla telefon ve bilgisayardan erişebilirsin.');schedule();
+}
+saveDB=function(){dirty=false;renderAll();schedule()};
+const sel=selectProject;selectProject=function(id){dirty=false;sel(id)};
+const tc=toggleCheck;toggleCheck=function(...a){tc(...a);schedule()};
+const ac=addCheck;addCheck=function(...a){ac(...a);schedule()};
+['machine','robot'].forEach(i=>document.getElementById(i).addEventListener('input',()=>dirty=true));
+setInterval(apply,1000);
+(async()=>{
+ const off=()=>status('Bulut bağlantısı yok. Kayıtlar şimdilik yalnızca bu cihazda. Claude hesabınla giriş yapıp sayfayı aç.');
+ try{
+  const c=window.claude;if(!c)return off();
+  const [d,u]=await Promise.all([c.use('db'),c.use('user')]);const uid=u&&await u.id();if(!d||!uid)return off();
+  baseKey='engineering_tracker_base_'+uid;try{base=JSON.parse(localStorage.getItem(baseKey))||{}}catch(e){}
+  col=d.doc('data/users/'+uid+'/tracker').collection('projects');
+  const slow=setTimeout(()=>{if(!ready)status('Buluta henüz ulaşılamadı. İnternet bağlantını kontrol et.')},10000);
+  col.onSnapshot(q=>{if(q.metadata.fromCache||q.metadata.hasPendingWrites)return;clearTimeout(slow);remote=Object.fromEntries(q.docs.map(x=>[x.id,JSON.parse(JSON.stringify(x.data()))]));apply()},e=>{ready=false;status('Bulut bağlantısı kesildi ('+e.code+'). Sayfayı yenile.')});
+ }catch(e){off()}
+})();
+})();
+</script>
+
+</body></html>
